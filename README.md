@@ -22,19 +22,21 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 28 Nov 2026 · Async filtering. Only job 2 is ready. Which IDs does this return?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 29 Nov 2026 · Queue depth. Two requests ask for a queue size. What does the second one see?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-Only job 2 is ready. Which IDs does this return?
+Two requests ask for a queue size. What does the second one see?
 
 ```javascript
-function readyJobs(ids) {
-  return ids.filter(async id => id === 2);
+const queue = ["email", "report"];
+function previewQueue() {
+  return queue.splice(0, 2);
 }
-console.log(readyJobs([1, 2]).join(","));
+previewQueue();
+console.log(queue.length);
 ```
 
 </details>
@@ -42,8 +44,8 @@ console.log(readyJobs([1, 2]).join(","));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>1,2</code></p>
-<p>filter checks the callback result immediately. Both promises are truthy, even the one that resolves to false. Await the readiness checks before filtering.</p>
+<p>Output: <code>0</code></p>
+<p>splice removes the items from the original array. A preview should use slice if it must leave the queue intact.</p>
 
 </details>
 
