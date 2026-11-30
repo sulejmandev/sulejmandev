@@ -22,21 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 29 Nov 2026 · Queue depth. Two requests ask for a queue size. What does the second one see?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 30 Nov 2026 · Request IDs. Two database IDs arrive as strings. What does the comparison print?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-Two requests ask for a queue size. What does the second one see?
+Two database IDs arrive as strings. What does the comparison print?
 
 ```javascript
-const queue = ["email", "report"];
-function previewQueue() {
-  return queue.splice(0, 2);
+function sameId(a, b) {
+  return Number(a) === Number(b);
 }
-previewQueue();
-console.log(queue.length);
+console.log(sameId("9007199254740992", "9007199254740993"));
 ```
 
 </details>
@@ -44,8 +42,8 @@ console.log(queue.length);
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>0</code></p>
-<p>splice removes the items from the original array. A preview should use slice if it must leave the queue intact.</p>
+<p>Output: <code>true</code></p>
+<p>These integers exceed JavaScript’s safe integer range. Converting to Number collapses them to the same value. Keep opaque IDs as strings.</p>
 
 </details>
 
