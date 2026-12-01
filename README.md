@@ -22,19 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 30 Nov 2026 · Request IDs. Two database IDs arrive as strings. What does the comparison print?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 01 Dec 2026 · Configuration. The environment variable is the string &quot;false&quot;. Is the job enabled?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-Two database IDs arrive as strings. What does the comparison print?
+The environment variable is the string "false". Is the job enabled?
 
 ```javascript
-function sameId(a, b) {
-  return Number(a) === Number(b);
+function jobEnabled(value) {
+  return Boolean(value);
 }
-console.log(sameId("9007199254740992", "9007199254740993"));
+console.log(jobEnabled("false"));
 ```
 
 </details>
@@ -43,7 +43,7 @@ console.log(sameId("9007199254740992", "9007199254740993"));
 <summary><strong>Reveal the answer</strong></summary>
 
 <p>Output: <code>true</code></p>
-<p>These integers exceed JavaScript’s safe integer range. Converting to Number collapses them to the same value. Keep opaque IDs as strings.</p>
+<p>A nonempty string converts to true. Parse the allowed configuration values explicitly.</p>
 
 </details>
 
