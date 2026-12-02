@@ -22,19 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 01 Dec 2026 · Configuration. The environment variable is the string &quot;false&quot;. Is the job enabled?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 02 Dec 2026 · Request options. The caller sends an explicit null. What timeout is returned?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-The environment variable is the string "false". Is the job enabled?
+The caller sends an explicit null. What timeout is returned?
 
 ```javascript
-function jobEnabled(value) {
-  return Boolean(value);
+function timeout({ ms = 500 }) {
+  return ms;
 }
-console.log(jobEnabled("false"));
+console.log(timeout({ ms: null }));
 ```
 
 </details>
@@ -42,8 +42,8 @@ console.log(jobEnabled("false"));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>true</code></p>
-<p>A nonempty string converts to true. Parse the allowed configuration values explicitly.</p>
+<p>Output: <code>null</code></p>
+<p>A destructuring default only applies to undefined. Apply a nullish default or reject null if the API contract requires a number.</p>
 
 </details>
 
