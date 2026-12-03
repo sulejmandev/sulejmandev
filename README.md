@@ -22,19 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 02 Dec 2026 · Request options. The caller sends an explicit null. What timeout is returned?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 03 Dec 2026 · Job priority. Which priority does this function return?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-The caller sends an explicit null. What timeout is returned?
+Which priority does this function return?
 
 ```javascript
-function timeout({ ms = 500 }) {
-  return ms;
+function lowestPriority(values) {
+  return [...values].sort()[0];
 }
-console.log(timeout({ ms: null }));
+console.log(lowestPriority([2, 10, 3]));
 ```
 
 </details>
@@ -42,8 +42,8 @@ console.log(timeout({ ms: null }));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>null</code></p>
-<p>A destructuring default only applies to undefined. Apply a nullish default or reject null if the API contract requires a number.</p>
+<p>Output: <code>10</code></p>
+<p>Default array sorting compares string representations. Use a numeric comparator for numeric priorities.</p>
 
 </details>
 
