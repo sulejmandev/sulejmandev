@@ -22,19 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 03 Dec 2026 · Job priority. Which priority does this function return?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 04 Dec 2026 · Log timestamps. Which day number is written to this UTC log?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-Which priority does this function return?
+Which day number is written to this UTC log?
 
 ```javascript
-function lowestPriority(values) {
-  return [...values].sort()[0];
+function logDay(iso) {
+  return new Date(iso).getUTCDay();
 }
-console.log(lowestPriority([2, 10, 3]));
+console.log(logDay("2025-09-15T12:00:00Z"));
 ```
 
 </details>
@@ -42,8 +42,8 @@ console.log(lowestPriority([2, 10, 3]));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>10</code></p>
-<p>Default array sorting compares string representations. Use a numeric comparator for numeric priorities.</p>
+<p>Output: <code>1</code></p>
+<p>getUTCDay returns the weekday, with Monday equal to 1. Use getUTCDate for the day of the month, which is 15 here.</p>
 
 </details>
 
