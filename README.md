@@ -22,19 +22,20 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 04 Dec 2026 · Log timestamps. Which day number is written to this UTC log?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 05 Dec 2026 · Batch writes. What is the type of the first item returned by this awaited batch?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-Which day number is written to this UTC log?
+What is the type of the first item returned by this awaited batch?
 
 ```javascript
-function logDay(iso) {
-  return new Date(iso).getUTCDay();
+async function saveBatch(ids) {
+  return await ids.map(async id => id);
 }
-console.log(logDay("2025-09-15T12:00:00Z"));
+const rows = await saveBatch([7, 8]);
+console.log(rows[0] instanceof Promise ? "Promise" : "ID");
 ```
 
 </details>
@@ -42,8 +43,8 @@ console.log(logDay("2025-09-15T12:00:00Z"));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>1</code></p>
-<p>getUTCDay returns the weekday, with Monday equal to 1. Use getUTCDate for the day of the month, which is 15 here.</p>
+<p>Output: <code>Promise</code></p>
+<p>Awaiting an array yields the array itself. The async callback produced a promise for each item. Use Promise.all on the mapped array to obtain the IDs.</p>
 
 </details>
 
