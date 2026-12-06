@@ -22,20 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 05 Dec 2026 · Batch writes. What is the type of the first item returned by this awaited batch?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 06 Dec 2026 · API payloads. Which fields will the client actually receive?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-What is the type of the first item returned by this awaited batch?
+Which fields will the client actually receive?
 
 ```javascript
-async function saveBatch(ids) {
-  return await ids.map(async id => id);
+function makePatch() {
+  return JSON.stringify({ nickname: undefined, owner: null });
 }
-const rows = await saveBatch([7, 8]);
-console.log(rows[0] instanceof Promise ? "Promise" : "ID");
+console.log(makePatch());
 ```
 
 </details>
@@ -43,8 +42,8 @@ console.log(rows[0] instanceof Promise ? "Promise" : "ID");
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>Promise</code></p>
-<p>Awaiting an array yields the array itself. The async callback produced a promise for each item. Use Promise.all on the mapped array to obtain the IDs.</p>
+<p>Output: <code>{&quot;owner&quot;:null}</code></p>
+<p>JSON omits object properties with undefined values and preserves explicit null values. That difference matters for partial updates.</p>
 
 </details>
 
