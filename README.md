@@ -22,19 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 06 Dec 2026 · API payloads. Which fields will the client actually receive?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 07 Dec 2026 · Job deduplication. How many jobs survive this attempt to remove duplicates?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-Which fields will the client actually receive?
+How many jobs survive this attempt to remove duplicates?
 
 ```javascript
-function makePatch() {
-  return JSON.stringify({ nickname: undefined, owner: null });
+function uniqueJobs(jobs) {
+  return new Set(jobs).size;
 }
-console.log(makePatch());
+console.log(uniqueJobs([{ id: 9 }, { id: 9 }]));
 ```
 
 </details>
@@ -42,8 +42,8 @@ console.log(makePatch());
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>{&quot;owner&quot;:null}</code></p>
-<p>JSON omits object properties with undefined values and preserves explicit null values. That difference matters for partial updates.</p>
+<p>Output: <code>2</code></p>
+<p>Set compares objects by reference. These are separate objects with the same ID. Deduplicate on the stable job ID.</p>
 
 </details>
 
