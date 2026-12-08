@@ -22,19 +22,21 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 07 Dec 2026 · Job deduplication. How many jobs survive this attempt to remove duplicates?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 08 Dec 2026 · Shared defaults. How many labels does a brand-new request inherit?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-How many jobs survive this attempt to remove duplicates?
+How many labels does a brand-new request inherit?
 
 ```javascript
-function uniqueJobs(jobs) {
-  return new Set(jobs).size;
+const defaults = { labels: [] };
+function newRequest() {
+  return { ...defaults };
 }
-console.log(uniqueJobs([{ id: 9 }, { id: 9 }]));
+newRequest().labels.push("urgent");
+console.log(newRequest().labels.length);
 ```
 
 </details>
@@ -42,8 +44,8 @@ console.log(uniqueJobs([{ id: 9 }, { id: 9 }]));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>2</code></p>
-<p>Set compares objects by reference. These are separate objects with the same ID. Deduplicate on the stable job ID.</p>
+<p>Output: <code>1</code></p>
+<p>Object spread only copies the outer object. Both requests share the same labels array. Create a fresh array per request.</p>
 
 </details>
 
