@@ -22,21 +22,20 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 08 Dec 2026 · Shared defaults. How many labels does a brand-new request inherit?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 09 Dec 2026 · Response order. The second query finishes first. What order does Promise.all return?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-How many labels does a brand-new request inherit?
+The second query finishes first. What order does Promise.all return?
 
 ```javascript
-const defaults = { labels: [] };
-function newRequest() {
-  return { ...defaults };
+function slowQuery() {
+  return new Promise(resolve => setTimeout(() => resolve("first"), 10));
 }
-newRequest().labels.push("urgent");
-console.log(newRequest().labels.length);
+const rows = await Promise.all([slowQuery(), Promise.resolve("second")]);
+console.log(rows.join(","));
 ```
 
 </details>
@@ -44,8 +43,8 @@ console.log(newRequest().labels.length);
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>1</code></p>
-<p>Object spread only copies the outer object. Both requests share the same labels array. Create a fresh array per request.</p>
+<p>Output: <code>first,second</code></p>
+<p>Promise.all preserves input order regardless of completion order. The slow query still occupies the first slot.</p>
 
 </details>
 
