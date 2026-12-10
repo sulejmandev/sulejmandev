@@ -22,20 +22,21 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 09 Dec 2026 · Response order. The second query finishes first. What order does Promise.all return?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 10 Dec 2026 · Cache keys. Can the second request reuse the cached result?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-The second query finishes first. What order does Promise.all return?
+Can the second request reuse the cached result?
 
 ```javascript
-function slowQuery() {
-  return new Promise(resolve => setTimeout(() => resolve("first"), 10));
+const cache = new Map();
+function key(userId) {
+  return { userId };
 }
-const rows = await Promise.all([slowQuery(), Promise.resolve("second")]);
-console.log(rows.join(","));
+cache.set(key(42), "ready");
+console.log(cache.has(key(42)));
 ```
 
 </details>
@@ -43,8 +44,8 @@ console.log(rows.join(","));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>first,second</code></p>
-<p>Promise.all preserves input order regardless of completion order. The slow query still occupies the first slot.</p>
+<p>Output: <code>false</code></p>
+<p>Map compares the two object keys by identity. Use a stable primitive key for equivalent requests.</p>
 
 </details>
 
