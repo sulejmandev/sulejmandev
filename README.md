@@ -22,21 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 10 Dec 2026 · Cache keys. Can the second request reuse the cached result?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 11 Dec 2026 · Patch semantics. After this update, which notification setting is stored?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-Can the second request reuse the cached result?
+After this update, which notification setting is stored?
 
 ```javascript
-const cache = new Map();
-function key(userId) {
-  return { userId };
+function applyPatch(current, patch) {
+  return { notify: patch.notify || current.notify };
 }
-cache.set(key(42), "ready");
-console.log(cache.has(key(42)));
+console.log(applyPatch({ notify: true }, { notify: false }).notify);
 ```
 
 </details>
@@ -44,8 +42,8 @@ console.log(cache.has(key(42)));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>false</code></p>
-<p>Map compares the two object keys by identity. Use a stable primitive key for equivalent requests.</p>
+<p>Output: <code>true</code></p>
+<p>The false value is lost before the update runs. Use ?? when only missing or null settings should inherit the old value.</p>
 
 </details>
 
