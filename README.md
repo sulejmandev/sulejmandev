@@ -22,19 +22,21 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 11 Dec 2026 · Patch semantics. After this update, which notification setting is stored?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 12 Dec 2026 · Missing rows. The lookup misses. Which job is left in the queue?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-After this update, which notification setting is stored?
+The lookup misses. Which job is left in the queue?
 
 ```javascript
-function applyPatch(current, patch) {
-  return { notify: patch.notify || current.notify };
+const jobs = ["email", "report"];
+function cancel(job) {
+  jobs.splice(jobs.indexOf(job), 1);
 }
-console.log(applyPatch({ notify: true }, { notify: false }).notify);
+cancel("missing");
+console.log(jobs.join(","));
 ```
 
 </details>
@@ -42,8 +44,8 @@ console.log(applyPatch({ notify: true }, { notify: false }).notify);
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>true</code></p>
-<p>The false value is lost before the update runs. Use ?? when only missing or null settings should inherit the old value.</p>
+<p>Output: <code>email</code></p>
+<p>indexOf returns -1. splice(-1, 1) removes the last job. Check that the index is nonnegative before deleting.</p>
 
 </details>
 
