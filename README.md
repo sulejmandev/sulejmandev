@@ -22,21 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 12 Dec 2026 · Missing rows. The lookup misses. Which job is left in the queue?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 13 Dec 2026 · Query parameters. Which tag does this handler receive?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-The lookup misses. Which job is left in the queue?
+Which tag does this handler receive?
 
 ```javascript
-const jobs = ["email", "report"];
-function cancel(job) {
-  jobs.splice(jobs.indexOf(job), 1);
+function tag(query) {
+  return new URLSearchParams(query).get("tag");
 }
-cancel("missing");
-console.log(jobs.join(","));
+console.log(tag("tag=node&tag=go"));
 ```
 
 </details>
@@ -44,8 +42,8 @@ console.log(jobs.join(","));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>email</code></p>
-<p>indexOf returns -1. splice(-1, 1) removes the last job. Check that the index is nonnegative before deleting.</p>
+<p>Output: <code>node</code></p>
+<p>get returns the first matching value. Use getAll when the endpoint accepts repeated filters.</p>
 
 </details>
 
