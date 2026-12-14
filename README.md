@@ -22,19 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 13 Dec 2026 · Query parameters. Which tag does this handler receive?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 14 Dec 2026 · Monetary totals. Does this order pass the exact-total check?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-Which tag does this handler receive?
+Does this order pass the exact-total check?
 
 ```javascript
-function tag(query) {
-  return new URLSearchParams(query).get("tag");
+function matchesTotal(a, b, total) {
+  return a + b === total;
 }
-console.log(tag("tag=node&tag=go"));
+console.log(matchesTotal(0.1, 0.2, 0.3));
 ```
 
 </details>
@@ -42,8 +42,8 @@ console.log(tag("tag=node&tag=go"));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>node</code></p>
-<p>get returns the first matching value. Use getAll when the endpoint accepts repeated filters.</p>
+<p>Output: <code>false</code></p>
+<p>Binary floating point cannot represent these decimal amounts exactly. For this currency, compare integer minor units or use exact decimals.</p>
 
 </details>
 
