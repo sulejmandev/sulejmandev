@@ -22,19 +22,20 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 14 Dec 2026 · Monetary totals. Does this order pass the exact-total check?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 15 Dec 2026 · Worker cleanup. A job fails inside try. What does its caller observe?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-Does this order pass the exact-total check?
+A job fails inside try. What does its caller observe?
 
 ```javascript
-function matchesTotal(a, b, total) {
-  return a + b === total;
+function runJob() {
+  try { throw new Error("write failed"); }
+  finally { return "done"; }
 }
-console.log(matchesTotal(0.1, 0.2, 0.3));
+console.log(runJob());
 ```
 
 </details>
@@ -42,8 +43,8 @@ console.log(matchesTotal(0.1, 0.2, 0.3));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>false</code></p>
-<p>Binary floating point cannot represent these decimal amounts exactly. For this currency, compare integer minor units or use exact decimals.</p>
+<p>Output: <code>done</code></p>
+<p>A return inside finally overrides the pending exception. Clean up in finally without returning a success value.</p>
 
 </details>
 
