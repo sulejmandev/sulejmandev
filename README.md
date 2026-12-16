@@ -22,20 +22,20 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 15 Dec 2026 · Worker cleanup. A job fails inside try. What does its caller observe?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 16 Dec 2026 · Promise errors. Will this local catch supply the fallback?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-A job fails inside try. What does its caller observe?
+Will this local catch supply the fallback?
 
 ```javascript
-function runJob() {
-  try { throw new Error("write failed"); }
-  finally { return "done"; }
+async function load() {
+  try { return Promise.reject(new Error("offline")); }
+  catch { return "fallback"; }
 }
-console.log(runJob());
+console.log(await load().catch(() => "outer catch"));
 ```
 
 </details>
@@ -43,8 +43,8 @@ console.log(runJob());
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>done</code></p>
-<p>A return inside finally overrides the pending exception. Clean up in finally without returning a success value.</p>
+<p>Output: <code>outer catch</code></p>
+<p>Returning a rejected promise leaves the try block before the rejection is observed. Use return await inside this try if the local catch should handle the rejection.</p>
 
 </details>
 
