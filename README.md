@@ -22,20 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 16 Dec 2026 · Promise errors. Will this local catch supply the fallback?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 17 Dec 2026 · Page size. The client requests a page size of &quot;2rows&quot;. What is accepted?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-Will this local catch supply the fallback?
+The client requests a page size of "2rows". What is accepted?
 
 ```javascript
-async function load() {
-  try { return Promise.reject(new Error("offline")); }
-  catch { return "fallback"; }
+function pageSize(raw) {
+  return parseInt(raw, 10);
 }
-console.log(await load().catch(() => "outer catch"));
+console.log(pageSize("2rows"));
 ```
 
 </details>
@@ -43,8 +42,8 @@ console.log(await load().catch(() => "outer catch"));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>outer catch</code></p>
-<p>Returning a rejected promise leaves the try block before the rejection is observed. Use return await inside this try if the local catch should handle the rejection.</p>
+<p>Output: <code>2</code></p>
+<p>parseInt stops at the first invalid character. Validate the entire value and its allowed range before using it.</p>
 
 </details>
 
