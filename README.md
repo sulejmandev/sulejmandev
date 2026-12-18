@@ -22,19 +22,20 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 17 Dec 2026 · Page size. The client requests a page size of &quot;2rows&quot;. What is accepted?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 18 Dec 2026 · Pagination cursors. Page one ends on this date. How many unseen rows will page two return?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-The client requests a page size of "2rows". What is accepted?
+Page one ends on this date. How many unseen rows will page two return?
 
 ```javascript
-function pageSize(raw) {
-  return parseInt(raw, 10);
+function nextPage(rows, cursorDate) {
+  return rows.filter(row => row.day > cursorDate);
 }
-console.log(pageSize("2rows"));
+const unseen = [{ id: 2, day: "2026-11-25" }];
+console.log(nextPage(unseen, "2026-11-25").length);
 ```
 
 </details>
@@ -42,8 +43,8 @@ console.log(pageSize("2rows"));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>2</code></p>
-<p>parseInt stops at the first invalid character. Validate the entire value and its allowed range before using it.</p>
+<p>Output: <code>0</code></p>
+<p>The date alone does not identify the last row. A cursor containing both date and a unique ID can retain rows that share a date.</p>
 
 </details>
 
