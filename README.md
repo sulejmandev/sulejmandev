@@ -22,20 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 18 Dec 2026 · Pagination cursors. Page one ends on this date. How many unseen rows will page two return?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 19 Dec 2026 · Queue retries. Does an attempt at the retry limit get scheduled again?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-Page one ends on this date. How many unseen rows will page two return?
+Does an attempt at the retry limit get scheduled again?
 
 ```javascript
-function nextPage(rows, cursorDate) {
-  return rows.filter(row => row.day > cursorDate);
+function retry(attempts, maxTotalAttempts) {
+  return attempts <= maxTotalAttempts;
 }
-const unseen = [{ id: 2, day: "2026-11-25" }];
-console.log(nextPage(unseen, "2026-11-25").length);
+console.log(retry(3, 3));
 ```
 
 </details>
@@ -43,8 +42,8 @@ console.log(nextPage(unseen, "2026-11-25").length);
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>0</code></p>
-<p>The date alone does not identify the last row. A cursor containing both date and a unique ID can retain rows that share a date.</p>
+<p>Output: <code>true</code></p>
+<p>The inclusive test allows one extra attempt when attempts already counts completed runs. Use a strict comparison to enforce this limit.</p>
 
 </details>
 
