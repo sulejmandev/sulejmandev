@@ -22,19 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 19 Dec 2026 · Queue retries. Does an attempt at the retry limit get scheduled again?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 20 Dec 2026 · Chunking. How many records get sent if the buffer has exactly three items?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-Does an attempt at the retry limit get scheduled again?
+How many records get sent if the buffer has exactly three items?
 
 ```javascript
-function retry(attempts, maxTotalAttempts) {
-  return attempts <= maxTotalAttempts;
+function firstBatch(records, size) {
+  return records.slice(0, records.length % size);
 }
-console.log(retry(3, 3));
+console.log(firstBatch(["a", "b", "c"], 3).length);
 ```
 
 </details>
@@ -42,8 +42,8 @@ console.log(retry(3, 3));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>true</code></p>
-<p>The inclusive test allows one extra attempt when attempts already counts completed runs. Use a strict comparison to enforce this limit.</p>
+<p>Output: <code>0</code></p>
+<p>An end index is exclusive. The code slices up to zero for an exact multiple. Use slice(0, size) for the first full batch.</p>
 
 </details>
 
