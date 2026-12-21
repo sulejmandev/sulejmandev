@@ -22,19 +22,20 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 20 Dec 2026 · Chunking. How many records get sent if the buffer has exactly three items?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 21 Dec 2026 · Collected results. Does one failed operation erase the successful result here?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-How many records get sent if the buffer has exactly three items?
+Does one failed operation erase the successful result here?
 
 ```javascript
-function firstBatch(records, size) {
-  return records.slice(0, records.length % size);
+async function outcomes() {
+  const results = await Promise.allSettled([Promise.resolve("ok"), Promise.reject("busy")]);
+  return results.map(r => r.status === "fulfilled" ? r.value : r.status);
 }
-console.log(firstBatch(["a", "b", "c"], 3).length);
+console.log((await outcomes()).join(","));
 ```
 
 </details>
@@ -42,8 +43,8 @@ console.log(firstBatch(["a", "b", "c"], 3).length);
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>0</code></p>
-<p>An end index is exclusive. The code slices up to zero for an exact multiple. Use slice(0, size) for the first full batch.</p>
+<p>Output: <code>ok,rejected</code></p>
+<p>allSettled keeps a result for every input, including failures. Inspect each status before using its value.</p>
 
 </details>
 
