@@ -22,20 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 21 Dec 2026 · Collected results. Does one failed operation erase the successful result here?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 22 Dec 2026 · Byte limits. An endpoint caps payloads by bytes. Which two lengths does this log?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-Does one failed operation erase the successful result here?
+An endpoint caps payloads by bytes. Which two lengths does this log?
 
 ```javascript
-async function outcomes() {
-  const results = await Promise.allSettled([Promise.resolve("ok"), Promise.reject("busy")]);
-  return results.map(r => r.status === "fulfilled" ? r.value : r.status);
+function lengths(body) {
+  return [body.length, Buffer.byteLength(body, "utf8")];
 }
-console.log((await outcomes()).join(","));
+console.log(lengths("é").join(","));
 ```
 
 </details>
@@ -43,8 +42,8 @@ console.log((await outcomes()).join(","));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>ok,rejected</code></p>
-<p>allSettled keeps a result for every input, including failures. Inspect each status before using its value.</p>
+<p>Output: <code>1,2</code></p>
+<p>String length counts UTF-16 code units. The character shown occupies two UTF-8 bytes. Check the encoded byte length for a byte limit.</p>
 
 </details>
 
