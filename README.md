@@ -22,19 +22,19 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 22 Dec 2026 · Byte limits. An endpoint caps payloads by bytes. Which two lengths does this log?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 23 Dec 2026 · Timeout units. A token lives for 60 seconds. How many milliseconds does this code add?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-An endpoint caps payloads by bytes. Which two lengths does this log?
+A token lives for 60 seconds. How many milliseconds does this code add?
 
 ```javascript
-function lengths(body) {
-  return [body.length, Buffer.byteLength(body, "utf8")];
+function expiresAt(nowMs, ttlSeconds) {
+  return nowMs + ttlSeconds;
 }
-console.log(lengths("é").join(","));
+console.log(expiresAt(1000, 60) - 1000);
 ```
 
 </details>
@@ -42,8 +42,8 @@ console.log(lengths("é").join(","));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>1,2</code></p>
-<p>String length counts UTF-16 code units. The character shown occupies two UTF-8 bytes. Check the encoded byte length for a byte limit.</p>
+<p>Output: <code>60</code></p>
+<p>The timestamp is in milliseconds but the lifetime is in seconds. Convert seconds to milliseconds before adding.</p>
 
 </details>
 
