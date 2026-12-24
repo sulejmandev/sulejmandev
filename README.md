@@ -22,19 +22,21 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 23 Dec 2026 · Timeout units. A token lives for 60 seconds. How many milliseconds does this code add?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 24 Dec 2026 · Sparse batches. How many tasks does this batch start?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-A token lives for 60 seconds. How many milliseconds does this code add?
+How many tasks does this batch start?
 
 ```javascript
-function expiresAt(nowMs, ttlSeconds) {
-  return nowMs + ttlSeconds;
+function startBatch(size) {
+  let started = 0;
+  new Array(size).forEach(() => started++);
+  return started;
 }
-console.log(expiresAt(1000, 60) - 1000);
+console.log(startBatch(3));
 ```
 
 </details>
@@ -42,8 +44,8 @@ console.log(expiresAt(1000, 60) - 1000);
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>60</code></p>
-<p>The timestamp is in milliseconds but the lifetime is in seconds. Convert seconds to milliseconds before adding.</p>
+<p>Output: <code>0</code></p>
+<p>An array created with only a length has holes. forEach skips them. Use Array.from to create actual entries.</p>
 
 </details>
 
