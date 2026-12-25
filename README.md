@@ -22,21 +22,23 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/daily-mobile.svg">
-  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 24 Dec 2026 · Sparse batches. How many tasks does this batch start?">
+  <img src="assets/daily.svg" width="100%" alt="One-minute back-end challenge · 25 Dec 2026 · Concurrent writes. Both calls finish. What does the last line print?">
 </picture>
 
 <details>
 <summary>Read or copy the function</summary>
 
-How many tasks does this batch start?
+Both calls finish. What does the last line print?
 
 ```javascript
-function startBatch(size) {
-  let started = 0;
-  new Array(size).forEach(() => started++);
-  return started;
+let count = 0;
+async function increment() {
+  const previous = count;
+  await Promise.resolve();
+  count = previous + 1;
 }
-console.log(startBatch(3));
+await Promise.all([increment(), increment()]);
+console.log(count);
 ```
 
 </details>
@@ -44,8 +46,8 @@ console.log(startBatch(3));
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-<p>Output: <code>0</code></p>
-<p>An array created with only a length has holes. forEach skips them. Use Array.from to create actual entries.</p>
+<p>Output: <code>1</code></p>
+<p>Both calls read 0 before either resumes after await. Both then write 1. For a shared database counter, increment it atomically in the database.</p>
 
 </details>
 
